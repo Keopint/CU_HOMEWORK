@@ -29,6 +29,12 @@ pip install lark pytest flake8 black
 
 ## 5. Тестирование
 Для тестирования конфигурационного языка можно воспользоваться примерами:
+```bash
 run.bat result.xml < examples\domain1_server.conf
-run.bat result.xml < examples\domain2_game.conf
+```
+```bash
+run.bat result.xml < examples\domain2_game.confrun.bat result.xml < examples\domain3_ui.conf
+```
+```bash
 run.bat result.xml < examples\domain3_ui.conf
+```
