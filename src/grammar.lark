@@ -1,0 +1,15 @@
+start: statement*
+
+?statement: var_decl | expr
+
+var_decl: "var" NAME ":=" expr
+?expr: NUMBER | array | eval_expr
+
+array: "[" [expr ("," expr)*] "]"
+eval_expr: "@{" NAME "}"
+
+NAME: /[A-Z]+/
+NUMBER: /0[xX][0-9a-fA-F]+/
+
+%import common.WS
+%ignore WS
