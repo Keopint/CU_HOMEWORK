@@ -1,12 +1,11 @@
-"""Interpreter module for the educational configuration language."""
+
 from typing import Any, Dict
 from lark import Transformer, Tree, Token
 from lark.exceptions import VisitError
 
 
 class ConfigError(Exception):
-    """Custom exception for configuration syntax errors."""
-
+    pass
 
 class ConfigInterpreter(Transformer):
 
