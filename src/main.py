@@ -30,13 +30,11 @@ def main() -> None:
     parser.add_argument("--output", required=True, help="Path to output XML")
     args = parser.parse_args()
 
-    # Read from stdin
     input_text = sys.stdin.read()
     if not input_text.strip():
         print("Error: Empty input", file=sys.stderr)
         sys.exit(1)
 
-    # Parse
     with open("src/grammar.lark", "r", encoding="utf-8") as f:
         grammar = f.read()
     parser = Lark(grammar, start="start", parser="lalr")
@@ -52,12 +50,10 @@ def main() -> None:
         print(f"Evaluation Error: {e}", file=sys.stderr)
         sys.exit(1)
 
-    # Build XML
     xml_root = build_xml(config)
     tree = ET.ElementTree(xml_root)
     ET.indent(tree, space="    ")
 
-    # Write to file
     with open(args.output, "wb") as f:
         tree.write(f, encoding="utf-8", xml_declaration=True)
     print(f"Successfully written to {args.output}")

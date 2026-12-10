@@ -40,8 +40,6 @@ def evaluate(tree: Tree) -> Dict[str, Any]:
     try:
         interpreter.transform(tree)
     except VisitError as e:
-        # Lark wraps exceptions raised in callbacks into VisitError.
-        # We extract and raise our custom ConfigError directly.
         if isinstance(e.orig_exc, ConfigError):
             raise e.orig_exc from e
         raise
